@@ -1,0 +1,26 @@
+{
+  "name": "writing-style-post-generator",
+  "version": "2.0.0",
+  "description": "Writing Style Post Generator plugin",
+  "homepage": "https://github.com/jonathanbossenger/writing-style-post-generator#readme",
+  "bugs": {
+    "url": "https://github.com/jonathanbossenger/writing-style-post-generator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonathanbossenger/writing-style-post-generator.git"
+  },
+  "license": "GPL-2.0-or-later",
+  "author": "Jonathan Bossenger",
+  "main": "index.js",
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^31.2.0"
+  },
+  "dependencies": {
+    "@wordpress/dataviews": "^11.1.0"
+  }
+}

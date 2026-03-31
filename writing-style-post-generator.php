@@ -1,0 +1,41 @@
+<?php
+/**
+ * Plugin Name: Writing Style Post Generator
+ * Description: A demo plugin to showcase the integration of the WordPress AI Client.
+ * Version: 2.0.0
+ * Requires at least: 7.0
+ * Author: Jonathan Bossenger
+ * Plugin URI: https://github.com/jonathanbossenger/writing-style-post-generator
+ *
+ * @package writing-style-post-generator
+ */
+
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// Include the Composer autoloader.
+if ( file_exists( __DIR__ . '/vendor/wordpress/wp-ai-client/autoload.php' ) ) {
+    require_once __DIR__ . '/vendor/wordpress/wp-ai-client/autoload.php';
+}
+
+// Include plugin files.
+require_once __DIR__ . '/includes/ai-client.php';
+require_once __DIR__ . '/includes/admin.php';
+require_once __DIR__ . '/includes/abilities.php';
+require_once __DIR__ . '/includes/content.php';
+require_once __DIR__ . '/includes/post.php';
+require_once __DIR__ . '/includes/image.php';
+
+// Hook registrations.
+add_action( 'init', 'writing_style_post_generator_init' );
+add_action( 'admin_menu', 'writing_style_post_generator_register_tools_submenu' );
+add_action( 'admin_enqueue_scripts', 'writing_style_post_generator_admin_enqueue_scripts' );
+add_action( 'wp_abilities_api_categories_init', 'writing_style_post_generator_register_ability_categories' );
+add_action( 'wp_abilities_api_init', 'writing_style_post_generator_register_generate_post_ability' );
+add_action( 'wp_abilities_api_init', 'writing_style_post_generator_register_generate_writing_style_ability' );
+add_action( 'wp_abilities_api_init', 'writing_style_post_generator_register_get_writing_style_ability' );
+
+// Filters
+add_filter( 'wp_ai_client_default_request_timeout', 'writing_style_post_generator_set_request_timeout' );
